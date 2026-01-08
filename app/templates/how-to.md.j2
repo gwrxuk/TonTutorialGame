@@ -1,0 +1,138 @@
+---
+title: "{{ topic.title }}"
+description: "{{ topic.description[:200] }}"
+category: {{ topic.category }}
+difficulty: {{ topic.difficulty }}
+tags: {{ topic.tags | tojson }}
+estimated_time: "{{ topic.estimated_time }}"
+generated_at: "{{ generated_at }}"
+---
+
+# {{ topic.title }}
+
+> **Type:** How-To Guide | **Time:** {{ topic.estimated_time }}
+
+{{ topic.description }}
+
+---
+
+## 📋 Before You Begin
+
+### Prerequisites
+
+{% for prereq in topic.prerequisites %}
+- {{ prereq }}
+{% endfor %}
+
+### What You'll Need
+
+- A TON wallet with testnet tokens
+- Node.js v18+ installed
+- Basic familiarity with command line
+
+---
+
+## 🔧 Procedure
+
+### Step 1: Prepare Your Environment
+
+First, ensure your development environment is ready:
+
+```bash
+# Verify Node.js installation
+node --version
+
+# Install required packages
+npm install ton ton-crypto @ton/core
+```
+
+### Step 2: Configure Settings
+
+Create or update your configuration:
+
+```typescript
+// config.ts
+export const config = {
+    network: process.env.TON_NETWORK || 'testnet',
+    endpoint: 'https://testnet.toncenter.com/api/v2/jsonRPC',
+};
+```
+
+### Step 3: Execute the Task
+
+Run the main procedure:
+
+```typescript
+import { config } from './config';
+
+async function execute() {
+    console.log(`Connecting to ${config.network}...`);
+    
+    // Implementation specific to: {{ topic.title }}
+    // Add your logic here
+    
+    console.log('Task completed successfully!');
+}
+
+execute().catch(console.error);
+```
+
+### Step 4: Verify Results
+
+Check that everything worked correctly:
+
+```bash
+# Run verification
+npm run verify
+```
+
+---
+
+## ✅ Verification
+
+You know you've succeeded when:
+
+- [ ] No errors appear in the console
+- [ ] Expected output matches documentation
+- [ ] All status checks pass
+
+---
+
+## ⚠️ Troubleshooting
+
+### Common Issues
+
+| Issue | Solution |
+|-------|----------|
+| Connection timeout | Check network connectivity and endpoint URL |
+| Authentication error | Verify your API key is valid |
+| Transaction failed | Ensure sufficient balance for gas fees |
+
+### Getting Help
+
+If you encounter issues not covered here:
+
+1. Check the [TON Documentation](https://docs.ton.org)
+2. Ask in the [TON Developer Community](https://t.me/tondev)
+3. Search existing issues on GitHub
+
+---
+
+## 🔗 Related Guides
+
+- Setting up TON development environment
+- Working with TON wallets
+- Deploying smart contracts
+
+---
+
+<details>
+<summary>📝 Guide Metadata</summary>
+
+- **Generated:** {{ generated_at }}
+- **Topic ID:** {{ topic.id }}
+- **Difficulty:** {{ topic.difficulty }}
+- **Tags:** {{ topic.tags | join(', ') }}
+
+</details>
+

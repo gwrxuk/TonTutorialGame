@@ -1,0 +1,180 @@
+---
+title: "{{ topic.title }}"
+description: "{{ topic.description[:200] }}"
+category: {{ topic.category }}
+difficulty: {{ topic.difficulty }}
+tags: {{ topic.tags | tojson }}
+estimated_time: "{{ topic.estimated_time }}"
+generated_at: "{{ generated_at }}"
+---
+
+# {{ topic.title }}
+
+> **Difficulty:** {{ topic.difficulty | title }} | **Time:** {{ topic.estimated_time }}
+
+{{ topic.description }}
+
+---
+
+## 📋 Prerequisites
+
+Before starting this tutorial, make sure you have:
+
+{% for prereq in topic.prerequisites %}
+- {{ prereq }}
+{% endfor %}
+
+---
+
+## 🎯 Learning Objectives
+
+By the end of this tutorial, you will be able to:
+
+{% for section in sections %}
+{% if section.title == 'Learning Objectives' %}
+{% for obj in section.content %}
+- {{ obj }}
+{% endfor %}
+{% endif %}
+{% endfor %}
+
+---
+
+## 🚀 Step 1: Environment Setup
+
+### Install Dependencies
+
+```bash
+# Install TON development tools
+npm install -g ton-cli
+
+# Create a new project
+ton-cli init my-ton-project
+cd my-ton-project
+```
+
+### Configure Your Environment
+
+Create a `.env` file with your configuration:
+
+```env
+TON_NETWORK=testnet
+TON_WORKCHAIN=0
+```
+
+---
+
+## 💻 Step 2: Implementation
+
+### Core Implementation
+
+This section covers the main implementation details for {{ topic.title }}.
+
+```typescript
+// Example TON smart contract interaction
+import { TonClient, WalletContractV4 } from 'ton';
+
+async function main() {
+    const client = new TonClient({
+        endpoint: 'https://testnet.toncenter.com/api/v2/jsonRPC'
+    });
+    
+    // Your implementation here
+    console.log('Connected to TON network');
+}
+
+main().catch(console.error);
+```
+
+### Key Concepts
+
+| Concept | Description |
+|---------|-------------|
+| Workchain | The TON blockchain layer for your contract |
+| Cell | Basic data structure in TON |
+| Message | Communication unit between contracts |
+
+---
+
+## 🧪 Step 3: Testing
+
+### Unit Tests
+
+```typescript
+import { describe, it, expect } from 'vitest';
+
+describe('{{ topic.title }}', () => {
+    it('should complete successfully', async () => {
+        // Test implementation
+        expect(true).toBe(true);
+    });
+});
+```
+
+### Running Tests
+
+```bash
+npm test
+```
+
+---
+
+## 🚢 Step 4: Deployment
+
+### Deploy to Testnet
+
+```bash
+# Build your contract
+ton-cli build
+
+# Deploy to testnet
+ton-cli deploy --network testnet
+```
+
+### Verify Deployment
+
+```bash
+# Check deployment status
+ton-cli status --address <YOUR_CONTRACT_ADDRESS>
+```
+
+---
+
+## ✅ Verification Checklist
+
+- [ ] Environment is properly configured
+- [ ] All dependencies are installed
+- [ ] Tests pass successfully
+- [ ] Contract is deployed to testnet
+- [ ] Contract functions work as expected
+
+---
+
+## 🔗 Next Steps
+
+Now that you've completed this tutorial, consider exploring:
+
+1. **Advanced Topics**: Dive deeper into TON smart contract patterns
+2. **Production Deployment**: Learn about mainnet deployment best practices
+3. **Monitoring**: Set up monitoring and alerting for your contracts
+
+---
+
+## 📚 Additional Resources
+
+- [TON Documentation](https://docs.ton.org)
+- [TON Developer Community](https://t.me/tondev)
+- [TON GitHub](https://github.com/ton-blockchain)
+
+---
+
+<details>
+<summary>📝 Tutorial Metadata</summary>
+
+- **Generated:** {{ generated_at }}
+- **Topic ID:** {{ topic.id }}
+- **Category:** {{ topic.category }}
+- **Tags:** {{ topic.tags | join(', ') }}
+
+</details>
+

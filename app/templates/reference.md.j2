@@ -1,0 +1,198 @@
+---
+title: "{{ topic.title }}"
+description: "{{ topic.description[:200] }}"
+category: {{ topic.category }}
+difficulty: {{ topic.difficulty }}
+tags: {{ topic.tags | tojson }}
+estimated_time: "{{ topic.estimated_time }}"
+generated_at: "{{ generated_at }}"
+---
+
+# {{ topic.title }}
+
+> **Type:** Reference Documentation | **Last Updated:** {{ generated_at[:10] }}
+
+{{ topic.description }}
+
+---
+
+## 📋 Quick Reference
+
+| Property | Value |
+|----------|-------|
+| Category | {{ topic.category }} |
+| Difficulty | {{ topic.difficulty }} |
+| Estimated Time | {{ topic.estimated_time }} |
+
+---
+
+## 📖 Specification
+
+### Overview
+
+This reference document provides detailed technical information about {{ topic.title }}.
+
+### Scope
+
+{% for prereq in topic.prerequisites %}
+- {{ prereq }}
+{% endfor %}
+
+---
+
+## ⚙️ Parameters
+
+### Configuration Options
+
+| Parameter | Type | Default | Description |
+|-----------|------|---------|-------------|
+| `network` | string | `"mainnet"` | Target network (mainnet/testnet) |
+| `timeout` | number | `30000` | Request timeout in milliseconds |
+| `retries` | number | `3` | Number of retry attempts |
+| `verbose` | boolean | `false` | Enable verbose logging |
+
+### Environment Variables
+
+```bash
+# Required
+TON_API_KEY=your_api_key_here
+
+# Optional
+TON_NETWORK=testnet
+TON_TIMEOUT=30000
+TON_LOG_LEVEL=info
+```
+
+---
+
+## 📝 Syntax
+
+### Basic Usage
+
+```typescript
+import { TonClient } from 'ton';
+
+const client = new TonClient({
+    endpoint: 'https://toncenter.com/api/v2/jsonRPC',
+    apiKey: process.env.TON_API_KEY,
+});
+```
+
+### Advanced Configuration
+
+```typescript
+const client = new TonClient({
+    endpoint: 'https://toncenter.com/api/v2/jsonRPC',
+    apiKey: process.env.TON_API_KEY,
+    timeout: 30000,
+    // Additional options
+    httpAdapter: customAdapter,
+});
+```
+
+---
+
+## 📂 Examples
+
+### Example 1: Basic Query
+
+```typescript
+// Get account balance
+const balance = await client.getBalance(address);
+console.log(`Balance: ${balance} nanoTON`);
+```
+
+### Example 2: Transaction
+
+```typescript
+// Send a transaction
+const result = await client.sendMessage({
+    to: destinationAddress,
+    value: '1000000000', // 1 TON in nanoTON
+    body: 'Hello, TON!',
+});
+```
+
+### Example 3: Contract Interaction
+
+```typescript
+// Call a contract method
+const response = await contract.get('getStoredData');
+console.log('Stored data:', response);
+```
+
+---
+
+## 🔄 Return Values
+
+### Success Response
+
+```typescript
+interface SuccessResponse {
+    ok: true;
+    result: {
+        // Response data
+    };
+}
+```
+
+### Error Response
+
+```typescript
+interface ErrorResponse {
+    ok: false;
+    error: string;
+    code: number;
+}
+```
+
+---
+
+## ⚠️ Error Codes
+
+| Code | Name | Description |
+|------|------|-------------|
+| 400 | Bad Request | Invalid parameters |
+| 401 | Unauthorized | Missing or invalid API key |
+| 404 | Not Found | Resource not found |
+| 429 | Rate Limited | Too many requests |
+| 500 | Server Error | Internal server error |
+
+---
+
+## 📊 Limits & Quotas
+
+| Limit | Free Tier | Pro Tier |
+|-------|-----------|----------|
+| Requests/second | 10 | 100 |
+| Requests/day | 10,000 | Unlimited |
+| Batch size | 10 | 100 |
+
+---
+
+## 🔗 Related References
+
+- API Authentication Guide
+- Rate Limiting Documentation
+- Error Handling Best Practices
+
+---
+
+## 📜 Changelog
+
+### v1.0.0 ({{ generated_at[:10] }})
+
+- Initial release
+- Core functionality implemented
+
+---
+
+<details>
+<summary>📝 Reference Metadata</summary>
+
+- **Generated:** {{ generated_at }}
+- **Topic ID:** {{ topic.id }}
+- **Tags:** {{ topic.tags | join(', ') }}
+
+</details>
+

@@ -1,0 +1,31 @@
+# Git
+.git
+.gitignore
+
+# Python
+__pycache__
+*.py[cod]
+*.egg-info
+.eggs
+venv
+.venv
+
+# IDE
+.idea
+.vscode
+
+# Output (will be mounted as volume)
+output/
+
+# Documentation
+*.md
+!README.md
+
+# OS
+.DS_Store
+
+# Docker
+.docker
+docker-compose*.yml
+Makefile
+

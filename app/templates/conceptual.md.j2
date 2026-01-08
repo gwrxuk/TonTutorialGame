@@ -1,0 +1,160 @@
+---
+title: "{{ topic.title }}"
+description: "{{ topic.description[:200] }}"
+category: {{ topic.category }}
+difficulty: {{ topic.difficulty }}
+tags: {{ topic.tags | tojson }}
+estimated_time: "{{ topic.estimated_time }}"
+generated_at: "{{ generated_at }}"
+---
+
+# {{ topic.title }}
+
+> **Type:** Conceptual Overview | **Reading Time:** {{ topic.estimated_time }}
+
+{{ topic.description }}
+
+---
+
+## 📖 Overview
+
+This document explains the core concepts behind {{ topic.title }}. Understanding these fundamentals will help you make informed decisions when building on TON.
+
+---
+
+## 🎓 Background
+
+### Historical Context
+
+The TON (The Open Network) blockchain was designed with scalability and flexibility in mind. The concepts covered in this document are foundational to understanding how TON achieves its goals.
+
+### Why This Matters
+
+{% for prereq in topic.prerequisites %}
+- {{ prereq }}
+{% endfor %}
+
+---
+
+## 🧠 Core Concepts
+
+### Concept 1: Fundamental Principles
+
+The first key concept to understand is how TON approaches this problem space:
+
+```
+┌─────────────────────────────────────────┐
+│              TON Architecture            │
+├─────────────────────────────────────────┤
+│  ┌─────────┐  ┌─────────┐  ┌─────────┐ │
+│  │ Master  │  │  Work   │  │  Shard  │ │
+│  │  Chain  │──│  Chain  │──│  Chain  │ │
+│  └─────────┘  └─────────┘  └─────────┘ │
+└─────────────────────────────────────────┘
+```
+
+### Concept 2: Key Components
+
+Understanding the components involved:
+
+| Component | Purpose | Interaction |
+|-----------|---------|-------------|
+| Masterchain | Coordination & consensus | Validators |
+| Workchains | Application logic | Smart contracts |
+| Shardchains | Horizontal scaling | Automatic splitting |
+
+### Concept 3: Design Patterns
+
+Common patterns used in this context:
+
+1. **Asynchronous Messaging**: Contracts communicate via messages
+2. **Actor Model**: Each contract is an independent actor
+3. **Hypercube Routing**: Efficient message routing across shards
+
+---
+
+## 🏗️ Architecture
+
+### System Overview
+
+```
+                    ┌──────────────┐
+                    │   Client     │
+                    └──────┬───────┘
+                           │
+                    ┌──────▼───────┐
+                    │   Gateway    │
+                    └──────┬───────┘
+                           │
+          ┌────────────────┼────────────────┐
+          │                │                │
+    ┌─────▼─────┐    ┌─────▼─────┐    ┌─────▼─────┐
+    │  Service  │    │  Service  │    │  Service  │
+    │     A     │    │     B     │    │     C     │
+    └───────────┘    └───────────┘    └───────────┘
+```
+
+### Data Flow
+
+1. Request arrives at the gateway
+2. Gateway routes to appropriate service
+3. Service processes and returns response
+4. Response propagates back to client
+
+---
+
+## ✨ Best Practices
+
+### Recommended Approaches
+
+1. **Design for Asynchrony**: Don't assume synchronous execution
+2. **Handle Failures Gracefully**: Messages can fail; plan for it
+3. **Optimize for Gas**: Minimize computational complexity
+4. **Test Thoroughly**: Use testnet before mainnet
+
+### Anti-Patterns to Avoid
+
+- ❌ Blocking operations in contracts
+- ❌ Unbounded loops
+- ❌ Storing large data on-chain
+- ❌ Ignoring message fees
+
+---
+
+## 📊 Comparison
+
+### TON vs. Other Approaches
+
+| Aspect | TON | Traditional |
+|--------|-----|-------------|
+| Scalability | Dynamic sharding | Fixed capacity |
+| Speed | ~5s finality | Varies |
+| Cost | Low, predictable | Variable |
+
+---
+
+## 🔗 Related Concepts
+
+- TON Virtual Machine (TVM)
+- FunC Programming Language
+- TON DNS and Storage
+
+---
+
+## 📚 Further Reading
+
+- [TON Whitepaper](https://ton.org/whitepaper.pdf)
+- [TON Documentation](https://docs.ton.org)
+- [TON Developer Portal](https://ton.org/dev)
+
+---
+
+<details>
+<summary>📝 Document Metadata</summary>
+
+- **Generated:** {{ generated_at }}
+- **Topic ID:** {{ topic.id }}
+- **Tags:** {{ topic.tags | join(', ') }}
+
+</details>
+

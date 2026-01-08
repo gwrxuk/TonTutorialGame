@@ -1,0 +1,127 @@
+# =============================================================================
+# TON Tutorial Generator - Docker Compose Configuration
+# =============================================================================
+
+version: '3.9'
+
+services:
+  # ===========================================================================
+  # FastAPI Web Server with Swagger UI + Game System
+  # ===========================================================================
+  api:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: ton-tutorial-api
+    ports:
+      - "3000:8000"
+    volumes:
+      # Mount the plan file
+      - ./input:/app/input:ro
+      # Mount output directory for generated tutorials
+      - ./output:/app/output
+      # Mount templates for customization
+      - ./app/templates:/app/templates:ro
+    environment:
+      - PLAN_PATH=/app/input/tonplan.txt
+      - OUTPUT_DIR=/app/output
+      - LOG_LEVEL=info
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://localhost:8000/health"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+      start_period: 10s
+    restart: unless-stopped
+    networks:
+      - ton-network
+
+  # ===========================================================================
+  # Game Server (standalone, if needed)
+  # ===========================================================================
+  game:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: ton-tutorial-game
+    command: ["python", "-c", "import uvicorn; from game_api import game_app; uvicorn.run(game_app, host='0.0.0.0', port=8001)"]
+    ports:
+      - "8001:8001"
+    volumes:
+      - ./input:/app/input:ro
+      - ./output:/app/output
+    environment:
+      - PLAN_PATH=/app/input/tonplan.txt
+    profiles:
+      - game
+    networks:
+      - ton-network
+
+  # ===========================================================================
+  # gRPC Server for High-Performance Access
+  # ===========================================================================
+  grpc:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: ton-tutorial-grpc
+    command: ["python", "grpc_server.py"]
+    ports:
+      - "50051:50051"
+    volumes:
+      - ./input:/app/input:ro
+      - ./output:/app/output
+      - ./app/templates:/app/templates:ro
+    environment:
+      - PLAN_PATH=/app/input/tonplan.txt
+      - OUTPUT_DIR=/app/output
+      - GRPC_PORT=50051
+    restart: unless-stopped
+    networks:
+      - ton-network
+
+  # ===========================================================================
+  # CLI Tool (for batch operations)
+  # ===========================================================================
+  cli:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: ton-tutorial-cli
+    entrypoint: ["python", "main.py"]
+    command: ["--help"]
+    volumes:
+      - ./input:/app/input:ro
+      - ./output:/app/output
+      - ./app/templates:/app/templates:ro
+    environment:
+      - PLAN_PATH=/app/input/tonplan.txt
+      - OUTPUT_DIR=/app/output
+    profiles:
+      - cli
+    networks:
+      - ton-network
+
+  # ===========================================================================
+  # gRPC UI for Interactive Testing
+  # ===========================================================================
+  grpcui:
+    image: fullstorydev/grpcui:latest
+    container_name: ton-grpc-ui
+    ports:
+      - "8080:8080"
+    command: ["-plaintext", "-bind", "0.0.0.0", "-port", "8080", "grpc:50051"]
+    depends_on:
+      - grpc
+    profiles:
+      - debug
+    networks:
+      - ton-network
+
+networks:
+  ton-network:
+    driver: bridge
+
+volumes:
+  output-data:
+

@@ -1,0 +1,112 @@
+syntax = "proto3";
+
+package tutorial;
+
+option go_package = "github.com/ton/tutorial-generator/proto";
+
+// =============================================================================
+// Messages
+// =============================================================================
+
+// Empty message for requests with no parameters
+message Empty {}
+
+// Topic represents a documentation topic
+message Topic {
+    string id = 1;
+    string title = 2;
+    string description = 3;
+    string category = 4;
+    string difficulty = 5;
+    repeated string tags = 6;
+    repeated string prerequisites = 7;
+    string estimated_time = 8;
+}
+
+// Request to list topics with optional filters
+message ListTopicsRequest {
+    string category = 1;        // Filter by category
+    string difficulty = 2;      // Filter by difficulty
+    string search_query = 3;    // Text search
+    int32 limit = 4;            // Max results (default 50)
+    int32 offset = 5;           // Pagination offset
+}
+
+// Response containing list of topics
+message ListTopicsResponse {
+    repeated Topic topics = 1;
+    int32 total_count = 2;
+}
+
+// Request to get a single topic
+message GetTopicRequest {
+    string topic_id = 1;
+}
+
+// Request to generate a tutorial
+message GenerateTutorialRequest {
+    string topic_id = 1;
+    bool force_regenerate = 2;  // Force regeneration even if cached
+}
+
+// Response with generated tutorial
+message GenerateTutorialResponse {
+    string topic_id = 1;
+    string title = 2;
+    string content = 3;         // Markdown content
+    string file_path = 4;       // Path where file was saved
+    string generated_at = 5;    // ISO timestamp
+    bool cached = 6;            // Whether result was from cache
+}
+
+// Request for batch generation
+message GenerateBatchRequest {
+    repeated string topic_ids = 1;      // Specific IDs (empty = all)
+    repeated string categories = 2;      // Filter by categories
+    repeated string difficulties = 3;    // Filter by difficulties
+}
+
+// Streaming response for batch generation
+message GenerateBatchResponse {
+    string topic_id = 1;
+    string title = 2;
+    string status = 3;          // "success" or "error"
+    string file_path = 4;
+    string error_message = 5;
+    int32 progress = 6;         // Current item number
+    int32 total = 7;            // Total items
+}
+
+// Statistics response
+message StatsResponse {
+    int32 total_topics = 1;
+    int32 total_generated = 2;
+    map<string, int32> by_category = 3;
+    map<string, int32> by_difficulty = 4;
+}
+
+// Health check response
+message HealthResponse {
+    string status = 1;
+    string version = 2;
+    string timestamp = 3;
+}
+
+// =============================================================================
+// Service Definition
+// =============================================================================
+
+service TutorialService {
+    // Topic Management
+    rpc ListTopics(ListTopicsRequest) returns (ListTopicsResponse);
+    rpc GetTopic(GetTopicRequest) returns (Topic);
+    
+    // Tutorial Generation
+    rpc GenerateTutorial(GenerateTutorialRequest) returns (GenerateTutorialResponse);
+    rpc GenerateBatch(GenerateBatchRequest) returns (stream GenerateBatchResponse);
+    
+    // System
+    rpc GetStats(Empty) returns (StatsResponse);
+    rpc HealthCheck(Empty) returns (HealthResponse);
+}
+
